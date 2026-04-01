@@ -104,6 +104,45 @@ function SpinnerDots() {
   );
 }
 
+// ── Claw'd mascot ───────────────────────────────────────────────────────────
+function Clawd({ className = "" }: { className?: string }) {
+  const p = 8; // pixel size
+  return (
+    <svg
+      viewBox={`0 0 ${p * 13} ${p * 11}`}
+      className={className}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Body */}
+      <rect x={p * 2} y={0} width={p * 9} height={p} fill="#C96442" />
+      <rect x={p * 1} y={p} width={p * 11} height={p} fill="#C96442" />
+      <rect x={p * 0} y={p * 2} width={p * 13} height={p} fill="#C96442" />
+      <rect x={p * 0} y={p * 3} width={p * 13} height={p} fill="#C96442" />
+      <rect x={p * 0} y={p * 4} width={p * 13} height={p} fill="#C96442" />
+      <rect x={p * 0} y={p * 5} width={p * 13} height={p} fill="#C96442" />
+      <rect x={p * 1} y={p * 6} width={p * 11} height={p} fill="#C96442" />
+      {/* Eyes */}
+      <g className="clawd-eyes" style={{ transformOrigin: "center 36px" }}>
+        <rect x={p * 3} y={p * 3} width={p * 2} height={p * 2} fill="#1F1E1D" />
+        <rect x={p * 8} y={p * 3} width={p * 2} height={p * 2} fill="#1F1E1D" />
+      </g>
+      {/* Legs */}
+      <g className="clawd-legs">
+        <rect x={p * 1} y={p * 7} width={p * 2} height={p * 2} fill="#C96442" />
+        <rect x={p * 4} y={p * 7} width={p * 2} height={p * 2} fill="#C96442" />
+        <rect x={p * 7} y={p * 7} width={p * 2} height={p * 2} fill="#C96442" />
+        <rect x={p * 10} y={p * 7} width={p * 2} height={p * 2} fill="#C96442" />
+        {/* Feet */}
+        <rect x={p * 1} y={p * 9} width={p * 1} height={p} fill="#C96442" />
+        <rect x={p * 5} y={p * 9} width={p * 1} height={p} fill="#C96442" />
+        <rect x={p * 7} y={p * 9} width={p * 1} height={p} fill="#C96442" />
+        <rect x={p * 11} y={p * 9} width={p * 1} height={p} fill="#C96442" />
+      </g>
+    </svg>
+  );
+}
+
 // ── Score emoji bar for sharing ─────────────────────────────────────────────
 function buildShareData(results: RoundResult[], score: number) {
   const bar = results.map((r) => (r.correct ? "\u2705" : "\u274C")).join("");
@@ -116,7 +155,7 @@ function buildShareData(results: RoundResult[], score: number) {
 
 // ── Main page ───────────────────────────────────────────────────────────────
 export default function Home() {
-  const [phase, setPhase] = useState<"start" | "playing" | "result">("start");
+  const [phase, setPhase] = useState<"start" | "playing" | "loading" | "result">("start");
   const [rounds, setRounds] = useState<{ verb: string; isReal: boolean }[]>([]);
   const [currentRound, setCurrentRound] = useState(0);
   const [results, setResults] = useState<RoundResult[]>([]);
@@ -147,7 +186,8 @@ export default function Home() {
       setTimeout(() => {
         setFeedback(null);
         if (currentRound + 1 >= ROUNDS_PER_GAME) {
-          setPhase("result");
+          setPhase("loading");
+          setTimeout(() => setPhase("result"), 2500);
         } else {
           setCurrentRound((r) => r + 1);
         }
@@ -312,6 +352,25 @@ export default function Home() {
             >
               Fake
             </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Loading (Claw'd tallying) ─────────────────────────────────────────────
+  if (phase === "loading") {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center px-4">
+        <div className="flex flex-col items-center gap-6">
+          <div className="clawd-bounce">
+            <Clawd className="w-28 h-auto" />
+          </div>
+          <div className="text-center">
+            <p className="font-mono text-claude-fg text-lg font-semibold">
+              Tallying your results
+              <SpinnerDots />
+            </p>
           </div>
         </div>
       </div>
