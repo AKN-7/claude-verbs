@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-claude-bg: #FAF9F5;
+  --color-claude-fg: #1F1E1D;
+  --color-claude-accent: #C96442;
+  --color-claude-accent-hover: #b8593a;
+  --color-claude-blue: #1C6BBB;
+  --color-claude-muted: #6F6F78;
+  --color-claude-border: #E5E3DE;
+  --color-claude-surface: #F0EFEB;
+  --color-claude-green: #26831A;
+  --color-claude-red: #D73A83;
+  --color-claude-terminal-bg: #2B2B2B;
+  --color-claude-terminal-fg: #E8E6E1;
+  --color-claude-terminal-dim: #8A8A8A;
+  --color-claude-terminal-border: #3D3D3D;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-claude-bg);
+  color: var(--color-claude-fg);
+  font-family: var(--font-sans);
+}
+
+@keyframes spin-dot {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-out;
+}
+
+.spinner-dot {
+  animation: spin-dot 1.4s infinite ease-in-out both;
+}
+
+.spinner-dot:nth-child(1) { animation-delay: -0.32s; }
+.spinner-dot:nth-child(2) { animation-delay: -0.16s; }
+.spinner-dot:nth-child(3) { animation-delay: 0s; }
