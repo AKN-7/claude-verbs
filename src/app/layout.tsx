@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://claude-verbs.vercel.app"),
   title: "Do you know your spinner verbs?",
   description:
     "Can you tell which verbs actually appear in Claude Code's loading spinner? Test your knowledge of the quirkiest verb list in tech.",
@@ -21,12 +22,14 @@ export const metadata: Metadata = {
     description:
       "Can you tell which verbs actually appear in Claude Code's loading spinner?",
     type: "website",
+    images: [{ url: "/api/og", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Do you know your spinner verbs?",
     description:
       "Can you tell which verbs actually appear in Claude Code's loading spinner?",
+    images: ["/api/og"],
   },
 };
 

@@ -5,10 +5,91 @@ export const runtime = "edge";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const score = searchParams.get("s") ?? "0";
+  const score = searchParams.get("s");
   const total = searchParams.get("t") ?? "15";
   const results = searchParams.get("r") ?? "";
 
+  const hasScore = score !== null;
+
+  // ── Generic promo card (no score) ───────────────────────────────────────
+  if (!hasScore) {
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "#FAF9F5",
+            fontFamily: "monospace",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              width: 1000,
+              borderRadius: 20,
+              overflow: "hidden",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.15)",
+            }}
+          >
+            {/* Title bar */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                backgroundColor: "#2B2B2B",
+                padding: "16px 24px",
+              }}
+            >
+              <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#FF5F57" }} />
+              <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#FEBC2E" }} />
+              <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#28C840" }} />
+              <div style={{ flex: 1, textAlign: "center", color: "#8A8A8A", fontSize: 16 }}>claude</div>
+            </div>
+            {/* Body */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                backgroundColor: "#2B2B2B",
+                padding: "60px 40px",
+                gap: 20,
+                borderTop: "1px solid #3D3D3D",
+              }}
+            >
+              <div style={{ display: "flex", fontSize: 48, fontWeight: 800, color: "#E8E6E1" }}>
+                Do you know your
+              </div>
+              <div style={{ display: "flex", fontSize: 48, fontWeight: 800, color: "#C96442" }}>
+                spinner verbs?
+              </div>
+              <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
+                <div style={{ display: "flex", fontSize: 28, color: "#C96442" }}>Pondering</div>
+                <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <div style={{ width: 8, height: 8, borderRadius: 99, backgroundColor: "#C96442", opacity: 0.4 }} />
+                  <div style={{ width: 8, height: 8, borderRadius: 99, backgroundColor: "#C96442", opacity: 0.7 }} />
+                  <div style={{ width: 8, height: 8, borderRadius: 99, backgroundColor: "#C96442", opacity: 1 }} />
+                </div>
+              </div>
+              <div style={{ display: "flex", fontSize: 22, color: "#8A8A8A", marginTop: 8 }}>
+                187 verbs. Some are real. Some are fake.
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+      { width: 1200, height: 630 }
+    );
+  }
+
+  // ── Score card ──────────────────────────────────────────────────────────
   const s = parseInt(score);
   const PERCENTILE_MAP: Record<number, number> = {
     15: 1, 14: 3, 13: 7, 12: 12, 11: 22, 10: 35, 9: 50,
@@ -47,7 +128,6 @@ export async function GET(req: NextRequest) {
           fontFamily: "monospace",
         }}
       >
-        {/* Terminal window */}
         <div
           style={{
             display: "flex",
@@ -68,40 +148,10 @@ export async function GET(req: NextRequest) {
               padding: "16px 24px",
             }}
           >
-            <div
-              style={{
-                width: 16,
-                height: 16,
-                borderRadius: 99,
-                backgroundColor: "#FF5F57",
-              }}
-            />
-            <div
-              style={{
-                width: 16,
-                height: 16,
-                borderRadius: 99,
-                backgroundColor: "#FEBC2E",
-              }}
-            />
-            <div
-              style={{
-                width: 16,
-                height: 16,
-                borderRadius: 99,
-                backgroundColor: "#28C840",
-              }}
-            />
-            <div
-              style={{
-                flex: 1,
-                textAlign: "center",
-                color: "#8A8A8A",
-                fontSize: 16,
-              }}
-            >
-              claude
-            </div>
+            <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#FF5F57" }} />
+            <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#FEBC2E" }} />
+            <div style={{ width: 16, height: 16, borderRadius: 99, backgroundColor: "#28C840" }} />
+            <div style={{ flex: 1, textAlign: "center", color: "#8A8A8A", fontSize: 16 }}>claude</div>
           </div>
 
           {/* Terminal body */}
@@ -111,11 +161,16 @@ export async function GET(req: NextRequest) {
               flexDirection: "column",
               alignItems: "center",
               backgroundColor: "#2B2B2B",
-              padding: "48px 40px",
-              gap: 24,
+              padding: "40px 40px 48px",
+              gap: 20,
               borderTop: "1px solid #3D3D3D",
             }}
           >
+            {/* Title */}
+            <div style={{ display: "flex", fontSize: 24, color: "#8A8A8A" }}>
+              Do you know your spinner verbs?
+            </div>
+
             {/* Score */}
             <div
               style={{
@@ -137,13 +192,7 @@ export async function GET(req: NextRequest) {
                 {score}
                 <span style={{ color: "#8A8A8A" }}>/{total}</span>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: 24,
-                  color: "#8A8A8A",
-                }}
-              >
+              <div style={{ display: "flex", fontSize: 22, color: "#8A8A8A" }}>
                 Better than {100 - percentile}% of players
               </div>
             </div>
@@ -179,34 +228,8 @@ export async function GET(req: NextRequest) {
             </div>
           </div>
         </div>
-
-        {/* Title below */}
-        <div
-          style={{
-            display: "flex",
-            marginTop: 36,
-            fontSize: 32,
-            color: "#1F1E1D",
-            fontWeight: 700,
-          }}
-        >
-          Do you know your spinner verbs?
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 8,
-            fontSize: 22,
-            color: "#6F6F78",
-          }}
-        >
-          The Claude Code spinner verb game
-        </div>
       </div>
     ),
-    {
-      width: 1200,
-      height: 630,
-    }
+    { width: 1200, height: 630 }
   );
 }
